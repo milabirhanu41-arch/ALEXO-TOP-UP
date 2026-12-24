@@ -43,6 +43,20 @@ bot.on("callback_query", async (query) => {
     );
   }
 
+else if (["uc_60", "uc_325", "uc_660"].includes(query.data)) {
+  const packages = {
+    uc_60: "60 UC - 200 ETB",
+    uc_325: "325 UC - 900 ETB",
+    uc_660: "660 UC - 1750 ETB"
+  };
+
+  await bot.sendMessage(
+    query.message.chat.id,
+    "✅ Selected: " + packages[query.data] +
+    "\n\n🎮 Please send your PUBG Player ID:"
+  );
+}
+
   await bot.answerCallbackQuery(query.id);
 });
 
